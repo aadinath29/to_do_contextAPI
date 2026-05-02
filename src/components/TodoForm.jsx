@@ -1,12 +1,14 @@
 import { useContext, useState } from "react";
+import { usetodo } from "../context";
 
 function TodoForm() {
     const [todo , settodo] = useState("")
-    const  {addtodo} = useContext(usetodo)
+    const  {addtodo} = usetodo();
     const add = (e)=>{
          e.preventDefault()
          if(!todo) return
         addtodo({todo , complete : false})
+        settodo("")
     }
     return (
         <form  onSubmit={add} className="flex">
