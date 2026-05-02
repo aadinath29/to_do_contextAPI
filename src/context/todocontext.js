@@ -2,16 +2,16 @@ import { createContext, useContext } from "react";
 
 
 export const todocontext  = createContext({
-    todo : {
+    todos : {
         id : 1 , 
         todo : "text here",
         complete  : false
  
     } ,
-    addtodo : (id) =>{},
+    addtodo : (todo) =>{},
     updatetodo : (id , prev) => {} ,
     deletetodo : (id) => {},
-    toddlecomplete : (id) =>{}
+    togglecomplete : (id) =>{}
 
 })
 

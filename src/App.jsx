@@ -1,5 +1,39 @@
+import { useEffect, useState } from "react"
 
 function App() {
+    const [todos , settodos] = useState([]);
+    const addtodo = (todo) => {
+        settodo( (prev) =>  [ {id:Date.now() , ...todo} , {...prev}])
+    }
+
+    const updatetodo = (id , updatedTodo) =>{
+
+        // settodo( (prev) => prev.map( (todo) => {
+        //     if(id===todo.id){
+        //         return updatedTodo ;
+        //     }
+        //     return todo
+        // }))
+
+         settodo((prev) =>  prev.map((item)=> item.id == id ? updatedTodo : item) );
+
+    }
+    const deletetodo = (id) => {
+        settodo((prev) => prev.filter( (eachid) => eachid.id != id))
+    }
+    const togglecomplete = (id) => {
+        settodo((prev) => prev.map((item) => item.id==id? {...item , completed : !item.completed} : prevtodo))
+    }
+    useEffect((prev)=>{
+        const  xyz = JSON.parse(localStorage.getItem("todos"))
+        if(todos && todos.length > 0){
+            settodo(todos)
+        }
+    },[todos])
+
+    useEffect(() => {
+        localStorage.setItem("todos" , JSON.stringify(todo))
+    } , [todos])
 
   return (
     <>
